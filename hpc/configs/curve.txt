@@ -1,0 +1,6 @@
+-m game.universe=100 game.num_signals=100 game.meaning_dist_gamma=-3
+-m game.universe=100 game.num_signals=100 game.meaning_dist_gamma=-2
+-m game.universe=100 game.num_signals=100 game.meaning_dist_gamma=-1
+-m game.universe=100 game.num_signals=100 game.meaning_dist_gamma=0
+-m game.universe=100 game.num_signals=100 game.meaning_dist_gamma=1
+-m game.universe=100 game.num_signals=100 game.meaning_dist_gamma=2

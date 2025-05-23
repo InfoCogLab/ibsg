@@ -1,0 +1,4 @@
+name: replicator_diffusion
+
+# the imprecision parameter of noise in Franke and Correia, 2018, which should be identified with the variance of the Gaussian-like perceptually uncertain meaning distributions
+imprecise_imitation_alpha: 1.0 # overrides default
