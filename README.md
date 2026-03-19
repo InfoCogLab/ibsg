@@ -1,6 +1,8 @@
 # ibsg: an Information Bottleneck analysis of sim-max signaling games
 
-This repository contains code for constructing sim-max games, simulating  dynamics, and quantifying the evolved signaling languages' efficiency w.r.t the Information Bottleneck bound.
+This repository accompanies the following paper:
+
+Imel, N. & Futrell, R. & Franke, M. & Zaslavsky, N. Agent-based imitation dynamics can yield efficiently compressed population-level vocabularies. https://arxiv.org/abs/2603.15903
 
 ## Replicating
 
@@ -78,14 +80,26 @@ This will perform four basic steps by running the following scripts (with the ap
     Search recursively for the results of simulation sweeps and IB curve estimations, collect them into dataframes annotated with their appropriate parameters as columns, and write as one (long) dataframe to [all_data](analysis_data/all_data.csv) in tidy data format. This can be used to produce plots as in [this notebook](src/notebooks/journal.ipynb).
     - NOTE: It is important to run this script on the same machine used to run simulations or estimate curves. The reason for this is because this script will look for numpy binaries (e.g., `betas.npy` or `optimal_encoders.npy`) generated during those steps. However, **all numpy binaries are excluded from git history** via the `.gitignore` due to large file limits. So, if you ran experiments using a remote server, you must run this script on the same server if you want perform data analysis on those experiments.
 
-## References
+## Acknowledgments
 
-This codebase represents the efforts of an extension of the following paper:
+This repo uses code from the following repositories:
 
-> Imel, N. (2023). "The evolution of efficient compression in signaling games." *Proceedings of the 45th Annual Meeting of the Cognitive Science Society*.
-
-and uses code from the following repositories:
-
-- The above paper's [codebase](https://github.com/nathimel/rdsg/tree/main),
+- An earlier version of this work's [codebase](https://github.com/nathimel/rdsg/tree/main),
 - Noga Zaslavsky's [ib-color-naming](https://github.com/nogazs/ib-color-naming) model,
 - Michael Franke and Pedro Correia's [vagueness-games](https://github.com/josepedrocorreia/vagueness-games) simulations.
+
+## Citation
+
+To cite this work, please use:
+
+```bibtex
+@misc{imel2026agent
+      title={Agent-based imitation dynamics can yield efficiently compressed population-level vocabularies}, 
+      author={Nathaniel Imel and Richard Futrell and Michael Franke and Noga Zaslavsky},
+      year={2026},
+      eprint={2603.15903},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2603.15903}, 
+}
+```
