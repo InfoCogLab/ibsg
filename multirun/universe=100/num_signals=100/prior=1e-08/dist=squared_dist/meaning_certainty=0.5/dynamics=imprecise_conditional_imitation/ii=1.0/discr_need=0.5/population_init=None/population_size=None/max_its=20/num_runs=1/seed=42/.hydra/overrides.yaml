@@ -1,0 +1,4 @@
+- game.meaning_dist_pi=0.5
+- game.universe=100
+- game.num_signals=100
+- game.overwrite_curves=True

@@ -26,7 +26,7 @@ def ib_encoder_to_point(
     prior: np.ndarray,
     meaning_dists: np.ndarray,
     encoder: np.ndarray,
-    decoder: np.ndarray,
+    decoder: np.ndarray = None,
 ) -> tuple[float, float, float]:
     """Compute complexity, accuracy, distortion."""
     joint = probability.joint(encoder, prior)
@@ -38,7 +38,9 @@ def ib_encoder_to_point(
     joint_mu = probability.joint(meaning_dists, prior)
     i_mu = information.mutual_info(joint_mu)
 
-    edkl = distortions.ib_kl(meaning_dists, decoder)
+    dkl = distortions.ib_kl(meaning_dists, decoder)
+    edkl = distortions.expected_distortion(prior, encoder, dkl)
+
     accuracy = i_mu - edkl
 
     return complexity, accuracy, edkl

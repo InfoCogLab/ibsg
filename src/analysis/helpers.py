@@ -67,3 +67,36 @@ def finite_sample_encoder(encoder: np.ndarray, num_samples: int) -> np.ndarray:
         sampled_encoder.append(sampled_row)
 
     return np.stack(sampled_encoder)
+
+def measure_synonymy(encoder: np.ndarray) -> tuple[float]:
+
+    # 1. Marginals and active filtering
+    P_m = np.ones(encoder.shape[0]) / encoder.shape[0]
+    P_w = np.dot(P_m, encoder)
+    active_idx = np.where(P_w > 1e-4)[0]
+    
+    # 2. Posterior P(M|W)
+    S_act = encoder[:, active_idx]
+    P_w_act = P_w[active_idx]
+    P_M_W = (S_act * P_m[:, np.newaxis]) / P_w_act[np.newaxis, :]
+    P_M_W_norm = P_M_W / P_M_W.sum(axis=0, keepdims=True)
+    
+    # 3. Stable Vectorized JSD
+    P_safe = np.clip(P_M_W_norm, 1e-15, 1.0)
+    P_safe /= P_safe.sum(axis=0, keepdims=True)
+    
+    M = 0.5 * (P_safe[:, :, np.newaxis] + P_safe[:, np.newaxis, :])
+    kl_p = np.sum(P_safe[:, :, np.newaxis] * np.log2(P_safe[:, :, np.newaxis] / M), axis=0)
+    kl_q = np.sum(P_safe[:, np.newaxis, :] * np.log2(P_safe[:, np.newaxis, :] / M), axis=0)
+    jsd_mat = np.clip(0.5 * (kl_p + kl_q), 0.0, 1.0)
+    
+    triu = jsd_mat[np.triu_indices(len(active_idx), k=1)]
+    syn_pairs = np.sum(triu < 0.01)
+    tot_pairs = len(triu)
+
+    active_signals = len(active_idx)
+    mean_jsd = np.mean(triu)
+    syn_pairs_fraction = syn_pairs/tot_pairs
+
+    return active_signals, mean_jsd, syn_pairs_fraction
+

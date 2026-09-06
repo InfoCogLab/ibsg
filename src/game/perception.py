@@ -88,7 +88,7 @@ def generate_sim_matrix(
                 gamma=gamma,
                 dist_mat=dist_mat,
             )
-            for idx in range(len(universe))
+            for idx in range(len(universe.referents))
         ]
     )
 
