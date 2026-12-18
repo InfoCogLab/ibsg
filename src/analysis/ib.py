@@ -38,7 +38,7 @@ def ib_encoder_to_point(
     joint_mu = probability.joint(meaning_dists, prior)
     i_mu = information.mutual_info(joint_mu)
 
-    dkl = distortions.ib_kl(meaning_dists, decoder)
+    dkl = distortions.ib_kl(meaning_dists, decoder) / np.log(2)
     edkl = distortions.expected_distortion(prior, encoder, dkl)
 
     accuracy = i_mu - edkl

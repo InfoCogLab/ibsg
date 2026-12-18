@@ -6,8 +6,8 @@
 ## ---------------------------- ARRAY CONFIGS ----------------------------------
 #SBATCH --job-name=arr_sim   ## name of the job.
 #SBATCH --array=408-816         ## number of array tasks
-# Slurm automatically sets $SLURM_ARRAY_TASK_ID variable 
-# Can use $SLURM_ARRAY_TASK_ID to specify the file names and other variables.
+## Slurm automatically sets $SLURM_ARRAY_TASK_ID variable 
+## Can use $SLURM_ARRAY_TASK_ID to specify the file names and other variables.
 ## -----------------------------------------------------------------------------
 
 ## ----------------------- COMPUTATIONAL CONFIGS -------------------------------
