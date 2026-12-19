@@ -1,10 +1,10 @@
 #!/bin/sh
 
 # load conda and activate environment
-module load miniconda3/4.8.5
-conda init bash
-source /opt/apps/miniconda3/4.8.5/etc/profile.d/conda.sh
-conda activate ibsg
+# module load miniconda3/4.8.5
+#conda init bash
+# source /opt/apps/miniconda3/4.8.5/etc/profile.d/conda.sh
+# conda activate ibsg
 
 # run programs
 echo

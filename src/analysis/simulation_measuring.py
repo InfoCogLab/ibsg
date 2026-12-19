@@ -6,6 +6,7 @@ import pandas as pd
 from game.game import Game
 from rdot import distortions, information, probability
 from analysis.ib import ib_optimal_decoder, ib_encoder_to_point
+from analysis.helpers import measure_synonymy
 from misc.tools import normalize_rows
 
 from collections import namedtuple
@@ -141,9 +142,18 @@ def measure_encoders(
             min_epsilon_gnid = information.gNID(encoder, optimal_encoder, g.prior)
             min_epsilon_nid = information.NID(encoder, optimal_encoder, g.prior)
 
+
+            ####################################################################
+            # Record synonymy
+            ####################################################################
+
+            active_signals, mean_jsd, syn_pairs_fraction = measure_synonymy(encoder)
+
+
             ####################################################################
             # Append Observation 
             ####################################################################
+
 
             iteration = recorded_step
 
@@ -171,6 +181,10 @@ def measure_encoders(
                 min_epsilon_eu_gamma,
                 min_epsilon_gnid,
                 min_epsilon_nid,
+
+                active_signals,
+                mean_jsd,
+                syn_pairs_fraction,
             )
             observations.append(observation)
             fitted_encoders.append(fitted_opt)
@@ -197,6 +211,10 @@ def measure_encoders(
         "min_epsilon_eu_gamma",
         "min_epsilon_gnid",  
         "min_epsilon_nid",
+
+        "active_signals",
+        "mean_jsd",
+        "syn_pairs_fraction",
     ]
 
     trajectory_dataframe = pd.DataFrame(

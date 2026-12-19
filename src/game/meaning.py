@@ -27,15 +27,25 @@ class Universe:
         # use of __setattr__ is to work around the issues with @dataclass(frozen=True)
         object.__setattr__(self, "referents", referents)
         # When only referents are passed in, make the priors a unifrom distribution
-        object.__setattr__(
-            self, "prior", prior or tuple(1 / len(referents) for _ in referents)
-        )
+
+
+        if prior is None:
+            # Make a tuple for the uniform prior
+            prior = tuple(1 / len(referents) for _ in referents)
+
+        # Otherwise: do NOT convert prior, preserve arrays, lists, tuples, etc.
+        object.__setattr__(self, "prior", prior)
+
+
 
     def _referents_by_name(self):
         return {referent.name: referent for referent in self.referents}
 
     def size(self):
         return len(self.referents)
+
+    def __len__(self):
+        return self.size()
 
 
 
